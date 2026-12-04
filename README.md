@@ -1,4 +1,4 @@
-# Separación en Archivos, JS Moderno y Librerías Externas
+# Separación en Archivos, JS Moderno y Librerías Externas 
 
 Proyecto de práctica para organizar una aplicación web en módulos JavaScript y usar librerías externas. El ejemplo presenta un catálogo de héroes donde puedes marcar favoritos y descubrir tráileres según tu selección.
 
