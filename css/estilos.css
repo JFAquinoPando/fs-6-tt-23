@@ -1,0 +1,331 @@
+:root {
+  --ink: #111217;
+  --paper: #f2eddf;
+  --red: #ef3340;
+  --yellow: #f6c945;
+  --muted: #a9a89f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--paper);
+  background:
+    radial-gradient(
+      circle at 12% 8%,
+      rgba(239, 51, 64, 0.14),
+      transparent 22rem
+    ),
+    linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+    var(--ink);
+  background-size:
+    auto,
+    24px 24px,
+    24px 24px,
+    auto;
+  font-family: "Barlow Condensed", sans-serif;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.16;
+  pointer-events: none;
+  background-image: radial-gradient(#fff 0.7px, transparent 0.7px);
+  background-size: 5px 5px;
+  mask-image: linear-gradient(to bottom, black, transparent 75%);
+}
+
+main {
+  width: min(1480px, calc(100% - 40px));
+  margin-inline: auto;
+  padding: 54px 0 80px;
+}
+
+.catalog-header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 24px;
+  margin-bottom: 28px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(242, 237, 223, 0.18);
+}
+
+.catalog-header h1 {
+  margin: 0;
+  max-width: 800px;
+  font-family: "Bebas Neue", Impact, sans-serif;
+  font-size: clamp(68px, 10vw, 150px);
+  font-weight: 400;
+  line-height: 0.72;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.catalog-header h1 span {
+  color: var(--red);
+}
+
+.catalog-header p {
+  margin: 0 0 4px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.2;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-align: right;
+}
+
+section {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+article {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  background: #1a1b20;
+  border: 1px solid rgba(242, 237, 223, 0.12);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.24);
+  isolation: isolate;
+  animation: card-in 0.55s both;
+}
+
+article:nth-child(5n + 1) {
+  border-top: 3px solid var(--red);
+}
+
+article:nth-child(5n + 2) {
+  border-top: 3px solid var(--yellow);
+}
+
+article:nth-child(5n + 3) {
+  border-top: 3px solid #72a7d8;
+}
+
+article:nth-child(5n + 4) {
+  border-top: 3px solid #8bc89a;
+}
+
+article:nth-child(5n) {
+  border-top: 3px solid #aaa2bd;
+}
+
+article::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0;
+  background: linear-gradient(135deg, transparent 60%, rgba(239, 51, 64, 0.16));
+  transition: opacity 220ms ease;
+}
+
+article > div {
+  position: relative;
+  height: 275px;
+  overflow: hidden;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.05), transparent), #24262d;
+}
+
+article > div::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 40%;
+  background: linear-gradient(to top, #1a1b20, transparent);
+}
+
+article img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: top center;
+  filter: saturate(0.82) contrast(1.06);
+  transition:
+    transform 500ms cubic-bezier(0.2, 0.75, 0.25, 1),
+    filter 220ms ease;
+}
+
+article h3 {
+  min-height: 64px;
+  margin: -2px 18px 0;
+  display: flex;
+  align-items: center;
+  font-family: "Bebas Neue", Impact, sans-serif;
+  font-size: 31px;
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+}
+
+article ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: 0;
+  padding: 0 18px 18px;
+  list-style: none;
+}
+
+article li {
+  min-width: 0;
+  padding: 9px 5px 8px 0;
+  color: #dbd8ce;
+  border-top: 1px solid rgba(242, 237, 223, 0.1);
+  font-size: 14px;
+  line-height: 1.1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+article li::before {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+article li:nth-child(1)::before {
+  content: "Raza";
+}
+
+article li:nth-child(2)::before {
+  content: "Ciudad";
+}
+
+article li:nth-child(3)::before {
+  content: "Planeta";
+}
+
+article li:nth-child(4)::before {
+  content: "Fuerza";
+}
+
+article li:nth-child(odd) {
+  padding-right: 12px;
+  border-right: 1px solid rgba(242, 237, 223, 0.1);
+}
+
+article li:nth-child(even) {
+  padding-left: 12px;
+}
+
+article li:last-child {
+  color: var(--yellow);
+  font-size: 18px;
+  font-weight: 800;
+}
+
+article:hover {
+  border-color: rgba(242, 237, 223, 0.34);
+  transform: translateY(-7px);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.38);
+}
+
+article:hover::after {
+  opacity: 1;
+}
+
+article:hover img {
+  transform: scale(1.055);
+  filter: saturate(1.05) contrast(1.08);
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 760px) {
+  main {
+    width: min(100% - 24px, 1480px);
+    padding-top: 32px;
+  }
+
+  .catalog-header {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+
+  .catalog-header h1 {
+    font-size: clamp(58px, 21vw, 96px);
+  }
+
+  .catalog-header p {
+    text-align: left;
+  }
+
+  section {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  article > div {
+    height: 210px;
+  }
+
+  article h3 {
+    min-height: 56px;
+    margin-inline: 12px;
+    font-size: 25px;
+  }
+
+  article ul {
+    padding-inline: 12px;
+  }
+
+  article li {
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  article {
+    animation: none;
+  }
+
+  article,
+  article img {
+    transition: none;
+  }
+}
+
+article.favorito::before {
+  content: "⭐";
+  display: block;
+  width: 100%;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  font-size: 36px;
+}
+
+.flotar {
+  position: fixed;
+  right: 50px;
+  top: 80px;
+}
