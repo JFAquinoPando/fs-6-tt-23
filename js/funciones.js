@@ -4,7 +4,7 @@ export function $(selector) {
     return document.querySelector(selector)
 }
 
-export function evaluarTriller(favoritos) {
+export function evaluarTráiler(favoritos) {
     const encontrada = combinaciones.find(function (combinacion) {
         return combinacion.ids.every(function (id) {
             return favoritos.includes(id)
@@ -14,10 +14,10 @@ export function evaluarTriller(favoritos) {
     return encontrada ? encontrada.video : TrailerPorDefecto
 }
 
-export function mostrarCine (mostrarTriller) {
+export function mostrarCine (mostrarTráiler) {
     Swal.fire({
-        title: "Mira el triller secreto que depende de tus Héroes",
-        html: `<lite-youtube videoid="${mostrarTriller}"></lite-youtube>`,
+        title: "Mira el tráiler secreto que depende de tus Héroes",
+        html: `<lite-youtube videoid="${mostrarTráiler}"></lite-youtube>`,
         showCloseButton: true,
         showCancelButton: true,
         focusConfirm: false,
